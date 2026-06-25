@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Department of Data Science | University of Uyo</title>
+<style>
+:root {
+  --primary: #0D0D0D;
+  --secondary: #374151;
+  --bg: #F9FAFB;
+  --text: #1F2937;
+  --accent: #D4AF37;
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }
+a { text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== Header / Nav ===== */
+header {
+  background-color: var(--primary);
+  padding: 1rem 2rem;
+}
+
+.nav-wrap {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logo-text { font-size: 0.95rem; line-height: 1.2; }
+.logo-text .top { color: var(--white); display: block; font-size: 0.65rem; letter-spacing: 1px; text-transform: uppercase; }
+.logo-text .bottom { color: var(--accent); display: block; font-weight: 700; letter-spacing: 0.5px; font-size: 0.95rem; text-transform: uppercase; }
+
+nav ul { list-style: none; display: flex; gap: 2rem; flex-wrap: wrap; }
+nav a { color: var(--white); font-size: 0.85rem; letter-spacing: 0.5px; font-weight: 500; }
+nav a.active { color: var(--accent); border-bottom: 2px solid var(--accent); padding-bottom: 4px; }
+nav a:hover { color: var(--accent); }
+
+.btn-solid {
+  background-color: var(--accent);
+  color: var(--primary);
+  padding: 0.6rem 1.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  font-weight: 700;
+}
+
+.btn-outline {
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0.6rem 1.4rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+}
+.btn-outline:hover { background-color: var(--accent); color: var(--primary); }
+
+/* ===== Hero ===== */
+.hero {
+  background-color: var(--primary);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-text { padding: 2rem 4rem; position: relative; z-index: 2; }
+.hero-eyebrow { color: var(--accent); font-size: 0.85rem; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; }
+.hero-text h1 { color: var(--white); font-size: 2.8rem; margin-top: 0.5rem; line-height: 1.25; }
+.hero-text h1 span { color: var(--accent); display: block; }
+.hero-text p { color: #D1D5DB; max-width: 460px; margin: 1.3rem 0 1.8rem; font-size: 0.95rem; }
+
+.hero-visual {
+  position: relative;
+  height: 100%;
+  min-height: 600px;
+  background: linear-gradient(135deg, #1a1a1a 0%, #0D0D0D 60%);
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.hero-visual svg { width: 100%; height: 100%; }
+
+/* ===== Section shared ===== */
+section.block { padding: 4.5rem 2rem; max-width: 1300px; margin: 0 auto; }
+.section-head { text-align: center; max-width: 600px; margin: 0 auto 2.8rem; }
+.section-eyebrow { color: var(--accent); font-size: 0.8rem; letter-spacing: 2px; font-weight: 600; text-transform: uppercase; }
+.section-head h2 { font-size: 2rem; color: var(--primary); margin-top: 0.4rem; }
+.section-head p { color: var(--secondary); margin-top: 0.8rem; font-size: 0.95rem; }
+
+/* ===== About teaser ===== */
+.about-teaser {
+  background-color: var(--primary);
+  color: #D1D5DB;
+}
+.about-teaser .section-head h2 { color: var(--white); }
+.about-teaser .section-head p { color: #9CA3AF; }
+.about-teaser-cta { text-align: center; }
+
+/* ===== Programmes ===== */
+.cards-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+
+.prog-card {
+  background-color: var(--white);
+  border: 1px solid #E5E1D3;
+  border-radius: 8px;
+  padding: 2.2rem;
+  border-top: 3px solid var(--accent);
+}
+
+.prog-card h3 { color: var(--primary); font-size: 1.25rem; margin-bottom: 0.6rem; }
+.prog-card p { color: var(--secondary); font-size: 0.9rem; margin-bottom: 1.2rem; }
+
+/* ===== Stats strip ===== */
+.stats-strip {
+  background-color: var(--primary);
+  padding: 3rem 2rem;
+}
+.stats-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  text-align: center;
+}
+.stat-number { font-family: Georgia, serif; font-size: 2.4rem; color: var(--accent); font-weight: 700; }
+.stat-label { font-size: 0.85rem; color: #D1D5DB; letter-spacing: 0.3px; margin-top: 0.3rem; }
+
+/* ===== Research ===== */
+.research-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+.research-card {
+  background-color: var(--white);
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(17,24,39,0.06);
+}
+.research-card h3 { color: var(--primary); font-size: 1.1rem; margin-bottom: 0.6rem; border-left: 3px solid var(--accent); padding-left: 0.8rem; }
+.research-card p { color: var(--secondary); font-size: 0.9rem; }
+
+/* ===== Staff spotlight ===== */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+.staff-card { text-align: center; }
+.staff-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-color: var(--primary);
+  border: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+.staff-card h4 { font-size: 0.95rem; color: var(--primary); }
+.staff-card span { font-size: 0.8rem; color: var(--accent); }
+
+/* ===== News ===== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.8rem;
+}
+.news-card {
+  background-color: var(--white);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(17,24,39,0.06);
+}
+.news-thumb {
+  height: 140px;
+  background-color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 0.75rem;
+  letter-spacing: 1px;
+}
+.news-body { padding: 1.4rem; }
+.news-date { color: var(--accent); font-size: 0.75rem; letter-spacing: 0.5px; font-weight: 600; }
+.news-card h3 { font-size: 1rem; color: var(--primary); margin: 0.4rem 0 0.6rem; }
+.news-card p { font-size: 0.85rem; color: var(--secondary); }
+
+/* ===== Admission CTA ===== */
+.admission-cta {
+  background-color: var(--accent);
+  text-align: center;
+  padding: 3.5rem 2rem;
+}
+.admission-cta h2 { color: var(--primary); font-size: 1.9rem; }
+.admission-cta p { color: #3a2f0f; margin: 0.8rem 0 1.5rem; }
+.btn-dark {
+  background-color: var(--primary);
+  color: var(--accent);
+  padding: 0.7rem 1.8rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: inline-block;
+}
+.btn-dark:hover { background-color: #000; }
+
+/* ===== Footer ===== */
+footer {
+  background-color: var(--primary);
+  color: #9CA3AF;
+  padding: 3rem 2rem 1.5rem;
+}
+.footer-grid {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #2A2A2A;
+}
+.footer-grid h4 { color: var(--white); font-size: 0.95rem; margin-bottom: 1rem; }
+.footer-grid ul { list-style: none; }
+.footer-grid li { margin-bottom: 0.6rem; font-size: 0.85rem; }
+.footer-grid a { color: #9CA3AF; }
+.footer-grid a:hover { color: var(--accent); }
+.footer-bottom { text-align: center; padding-top: 1.5rem; font-size: 0.8rem; }
+.footer-bottom span { color: var(--accent); }
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-visual { clip-path: none; min-height: 280px; order: -1; }
+  .hero-text { padding: 2.5rem 1.5rem; }
+  .cards-3, .research-grid, .news-grid { grid-template-columns: 1fr; }
+  .staff-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo">
+      <img src="assets/dts-logo.png" alt="DTS Logo" style="width:42px; height:42px; object-fit:contain;">
+      <div class="logo-text">
+        <span class="top">DEPARTMENT OF</span>
+        <span class="bottom">DATA SCIENCE</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#">Programmes</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">News &amp; Events</a></li>
+      </ul>
+    </nav>
+    <a href="#" class="btn-solid">Profile</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Welcome to the</div>
+    <h1>Department of<span>Data Science</span></h1>
+    <p>Transforming data into insights, innovation, and impact. We equip students with the skills to analyze complex data, build intelligent solutions, and drive informed decision-making in a data-driven world.</p>
+    <a href="about.html" class="btn-outline">Discover More</a>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice">
+      <rect width="600" height="600" fill="#0D0D0D"/>
+      <g stroke="#D4AF37" stroke-opacity="0.5" stroke-width="1">
+        <line x1="0" y1="100" x2="600" y2="100"/>
+        <line x1="0" y1="200" x2="600" y2="200"/>
+        <line x1="0" y1="300" x2="600" y2="300"/>
+        <line x1="0" y1="400" x2="600" y2="400"/>
+        <line x1="0" y1="500" x2="600" y2="500"/>
+      </g>
+      <rect x="120" y="220" width="40" height="60" fill="#D4AF37" opacity="0.85"/>
+      <rect x="180" y="180" width="40" height="100" fill="#D4AF37" opacity="0.5"/>
+      <rect x="240" y="250" width="40" height="30" fill="#D4AF37" opacity="0.3"/>
+      <rect x="300" y="160" width="40" height="120" fill="#D4AF37" opacity="0.7"/>
+      <rect x="360" y="230" width="40" height="50" fill="#D4AF37" opacity="0.4"/>
+      <rect x="420" y="190" width="40" height="90" fill="#D4AF37" opacity="0.6"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT TEASER -->
+<section class="about-teaser">
+  <div class="block">
+    <div class="section-head">
+      <div class="section-eyebrow">Who We Are</div>
+      <h2>About the Department</h2>
+      <p>Established to train Nigeria's next generation of data scientists, our department blends rigorous theory with hands-on practice — guided by a faculty committed to research and real-world impact.</p>
+    </div>
+    <div class="about-teaser-cta">
+      <a href="about.html" class="btn-outline">Learn More About Us</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMMES -->
+<section class="block">
+  <div class="section-head">
+    <div class="section-eyebrow">What We Offer</div>
+    <h2>Our Programmes</h2>
+    <p>From foundational to advanced study, choose the path that fits your goals.</p>
+  </div>
+  <div class="cards-3">
+    <div class="prog-card">
+      <h3>B.Sc. Data Science</h3>
+      <p>A four-year undergraduate programme covering statistics, programming, and applied machine learning.</p>
+      <a href="#" class="btn-outline">View Programme</a>
+    </div>
+    <div class="prog-card">
+      <h3>M.Sc. Data Science</h3>
+      <p>An advanced postgraduate programme for specialization in analytics, AI, and large-scale data systems.</p>
+      <a href="#" class="btn-outline">View Programme</a>
+    </div>
+    <div class="prog-card">
+      <h3>Ph.D. Data Science</h3>
+      <p>A research-intensive doctoral track for original contributions to the field of data science.</p>
+      <a href="#" class="btn-outline">View Programme</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="stats-grid">
+    <div><div class="stat-number">[Year]</div><div class="stat-label">Founded</div></div>
+    <div><div class="stat-number">[#]</div><div class="stat-label">Faculty Members</div></div>
+    <div><div class="stat-number">[#]</div><div class="stat-label">Students Enrolled</div></div>
+    <div><div class="stat-number">[#]</div><div class="stat-label">Programmes Offered</div></div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="block">
+  <div class="section-head">
+    <div class="section-eyebrow">Research</div>
+    <h2>Featured Research Areas</h2>
+    <p>Our faculty and students are actively working across these core areas.</p>
+  </div>
+  <div class="research-grid">
+    <div class="research-card">
+      <h3>Machine Learning &amp; AI</h3>
+      <p>[Insert short description of active projects in this area.]</p>
+    </div>
+    <div class="research-card">
+      <h3>Big Data Analytics</h3>
+      <p>[Insert short description of active projects in this area.]</p>
+    </div>
+    <div class="research-card">
+      <h3>Data Ethics &amp; Policy</h3>
+      <p>[Insert short description of active projects in this area.]</p>
+    </div>
+  </div>
+  <div class="about-teaser-cta" style="margin-top:2rem;">
+    <a href="#" class="btn-outline">See All Research</a>
+  </div>
+</section>
+
+<!-- STAFF SPOTLIGHT -->
+<section class="block" style="background-color:#F4F1E8;">
+  <div class="section-head">
+    <div class="section-eyebrow">Our People</div>
+    <h2>Meet the Faculty</h2>
+    <p>A glimpse of the academic staff shaping our students' journey.</p>
+  </div>
+  <div class="staff-grid">
+    <div class="staff-card"><div class="staff-photo">AB</div><h4>[Staff Name]</h4><span>Senior Lecturer</span></div>
+    <div class="staff-card"><div class="staff-photo">CD</div><h4>[Staff Name]</h4><span>Lecturer I</span></div>
+    <div class="staff-card"><div class="staff-photo">EF</div><h4>[Staff Name]</h4><span>Associate Professor</span></div>
+    <div class="staff-card"><div class="staff-photo">GH</div><h4>[Staff Name]</h4><span>Lecturer II</span></div>
+  </div>
+  <div class="about-teaser-cta" style="margin-top:2rem;">
+    <a href="#" class="btn-outline">View Full Staff Directory</a>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="block">
+  <div class="section-head">
+    <div class="section-eyebrow">Stay Updated</div>
+    <h2>News &amp; Events</h2>
+    <p>The latest happenings from the department.</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-card">
+      <div class="news-thumb">PHOTO</div>
+      <div class="news-body">
+        <div class="news-date">[Date]</div>
+        <h3>[News Headline]</h3>
+        <p>[Short excerpt of the news item.]</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-thumb">PHOTO</div>
+      <div class="news-body">
+        <div class="news-date">[Date]</div>
+        <h3>[News Headline]</h3>
+        <p>[Short excerpt of the news item.]</p>
+      </div>
+    </div>
+    <div class="news-card">
+      <div class="news-thumb">PHOTO</div>
+      <div class="news-body">
+        <div class="news-date">[Date]</div>
+        <h3>[News Headline]</h3>
+        <p>[Short excerpt of the news item.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSION CTA -->
+<section class="admission-cta">
+  <h2>Ready to Apply?</h2>
+  <p>Begin your journey into data science at the University of Uyo today.</p>
+  <a href="#" class="btn-dark">Apply Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>Department</h4>
+      <ul>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="#">Programmes</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">News &amp; Events</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Students</h4>
+      <ul>
+        <li><a href="#">Student Handbook</a></li>
+        <li><a href="#">Clubs &amp; Societies</a></li>
+        <li><a href="#">Scholarships &amp; Awards</a></li>
+        <li><a href="#">Career Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Admission</h4>
+      <ul>
+        <li><a href="#">How to Apply</a></li>
+        <li><a href="#">JAMB/WAEC Requirements</a></li>
+        <li><a href="#">Postgraduate Entry</a></li>
+        <li><a href="#">Application Deadlines</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>[Physical Address]</li>
+        <li>[Phone Number]</li>
+        <li>[Email Address]</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 University of Uyo, Department of Data Science. All rights reserved. | <span>Excellence in Data</span>
+  </div>
+</footer>
+
+</body>
+</html>
